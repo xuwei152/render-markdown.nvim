@@ -1327,7 +1327,7 @@ M.link.default = {
     -- Inlined with 'email_autolink' elements.
     email = '󰀓 ',
     -- Fallback icon for 'inline_link' and 'uri_autolink' elements.
-    hyperlink = '󰌹 ',
+    hyperlink = '󰖟 ',
     -- Applies to the inlined icon as a fallback.
     highlight = 'RenderMarkdownLink',
     -- Applies to the link title.
@@ -1363,7 +1363,6 @@ M.link.default = {
     -- | highlight | optional highlight for 'icon', uses fallback highlight if empty |
     -- stylua: ignore
     custom = {
-        web = { icon = '󰖟 ', pattern = '^http' },
         apple = { icon = ' ', pattern = 'apple%.com', kind = 'url' },
         discord = { icon = '󰙯 ', pattern = 'discord%.com', kind = 'url' },
         github = { icon = '󰊤 ', pattern = 'github%.com', kind = 'url' },

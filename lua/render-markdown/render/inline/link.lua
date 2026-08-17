@@ -28,10 +28,19 @@ function Render:setup()
         icon[1] = self.config.email
         autolink = true
     elseif self.node.type == 'image' then
-        icon[1] = self.config.image
         local destination = self.node:child('link_destination')
-        if destination and self.config.image_custom then
-            self.context.config:set_link_text(destination.text, icon)
+        if destination then
+            -- Check if it's a network image (starts with http)
+            if destination.text:match('^http') then
+                icon[1] = '󰥶 󰖟 '
+            else
+                icon[1] = self.config.image
+            end
+            if self.config.image_custom then
+                self.context.config:set_link_text(destination.text, icon)
+            end
+        else
+            icon[1] = self.config.image
         end
         title = self.node:child('link_title')
     elseif self.node.type == 'inline_link' then
